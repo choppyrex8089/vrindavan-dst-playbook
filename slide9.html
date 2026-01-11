@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 9 - Weekly Cadence | Vrindavan SEZ Launch</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+            min-height: 100vh;
+            padding: 40px 20px 120px;
+        }
+        .slide-container { max-width: 1200px; margin: 0 auto; }
+        .slide-header { text-align: center; margin-bottom: 40px; }
+        .slide-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            color: #C5A059;
+            margin-bottom: 10px;
+        }
+        .meeting-card {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-left: 4px solid #C5A059;
+        }
+        .meeting-card h2 {
+            font-family: 'Playfair Display', serif;
+            color: #C5A059;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        .meeting-agenda {
+            margin-bottom: 20px;
+        }
+        .meeting-agenda h3 {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        .meeting-agenda ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+        .meeting-agenda li {
+            padding: 8px 0;
+            color: #555;
+            position: relative;
+        }
+        .meeting-agenda li:before {
+            content: "•";
+            position: absolute;
+            left: -15px;
+            color: #C5A059;
+            font-weight: 700;
+        }
+        .stakeholders {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .stakeholder {
+            background: linear-gradient(135deg, rgba(197, 160, 89, 0.1) 0%, rgba(212, 175, 55, 0.1) 100%);
+            padding: 10px 20px;
+            border-radius: 8px;
+            position: relative;
+            cursor: help;
+        }
+        .stakeholder:hover {
+            background: linear-gradient(135deg, #C5A059 0%, #D4AF37 100%);
+            color: white;
+        }
+        .stakeholder-tooltip {
+            display: none;
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            white-space: nowrap;
+            margin-bottom: 10px;
+            z-index: 10;
+        }
+        .stakeholder:hover .stakeholder-tooltip {
+            display: block;
+        }
+        @media (max-width: 768px) {
+            .slide-header h1 { font-size: 2em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="slide-header">
+            <h1>Weekly & Stakeholder Cadence</h1>
+            <p>Coordination & Review Meetings</p>
+        </div>
+
+        <div class="meeting-card">
+            <h2>TWICE-WEEKLY – DST × CLOSING</h2>
+            <div class="meeting-agenda">
+                <h3>Agenda:</h3>
+                <ul>
+                    <li>Case-by-case discussion</li>
+                    <li>Conversion blockers identification</li>
+                    <li>Netting status review</li>
+                    <li>Ownership clarity and handoffs</li>
+                </ul>
+            </div>
+            <div class="stakeholders">
+                <div class="stakeholder">
+                    Venkat Raman
+                    <div class="stakeholder-tooltip">Business Head</div>
+                </div>
+                <div class="stakeholder">
+                    Parth
+                    <div class="stakeholder-tooltip">Closing Head</div>
+                </div>
+                <div class="stakeholder">
+                    DST Team
+                    <div class="stakeholder-tooltip">Direct Sales Team</div>
+                </div>
+                <div class="stakeholder">
+                    Closing TLs
+                    <div class="stakeholder-tooltip">Closing Team Leaders</div>
+                </div>
+                <div class="stakeholder">
+                    Prashant
+                    <div class="stakeholder-tooltip">Operations Head</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="meeting-card">
+            <h2>WEEKLY – DST × PRESALES</h2>
+            <div class="meeting-agenda">
+                <h3>Agenda:</h3>
+                <ul>
+                    <li>Data & lead quality review</li>
+                    <li>Calling & priming concerns</li>
+                    <li>Conversion ratios analysis</li>
+                    <li>Next week action plan</li>
+                </ul>
+            </div>
+            <div class="stakeholders">
+                <div class="stakeholder">
+                    Venkat Raman
+                    <div class="stakeholder-tooltip">Business Head</div>
+                </div>
+                <div class="stakeholder">
+                    DST Team
+                    <div class="stakeholder-tooltip">Direct Sales Team</div>
+                </div>
+                <div class="stakeholder">
+                    Pratik
+                    <div class="stakeholder-tooltip">Presales Strategy Lead</div>
+                </div>
+                <div class="stakeholder">
+                    Prashant
+                    <div class="stakeholder-tooltip">Operations Head</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="navigation.js"></script>
+</body>
+</html>

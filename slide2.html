@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 2 - Interactive Agenda | Vrindavan SEZ Launch</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+            min-height: 100vh;
+            padding: 40px 20px 120px;
+        }
+
+        .slide-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .slide-header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            color: #C5A059;
+            margin-bottom: 15px;
+        }
+
+        .slide-header p {
+            font-size: 1.2em;
+            color: #666;
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .topic-card {
+            background: white;
+            border: 2px solid #f0f0f0;
+            border-radius: 15px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out backwards;
+        }
+
+        .topic-card:nth-child(1) { animation-delay: 0.1s; }
+        .topic-card:nth-child(2) { animation-delay: 0.2s; }
+        .topic-card:nth-child(3) { animation-delay: 0.3s; }
+        .topic-card:nth-child(4) { animation-delay: 0.4s; }
+        .topic-card:nth-child(5) { animation-delay: 0.5s; }
+        .topic-card:nth-child(6) { animation-delay: 0.6s; }
+        .topic-card:nth-child(7) { animation-delay: 0.7s; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #C5A059 0%, #D4AF37 100%);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(197, 160, 89, 0.25);
+            border-color: #C5A059;
+        }
+
+        .topic-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .topic-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #C5A059 0%, #D4AF37 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .topic-card:hover .topic-icon {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        .topic-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: white;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .topic-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        .topic-description {
+            font-size: 0.95em;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .slide-link {
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: #C5A059;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .topic-card:hover .slide-link {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .slide-header h1 {
+                font-size: 2em;
+            }
+
+            .topic-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="slide-header">
+            <h1>Agenda / Topics</h1>
+            <p>Click on any topic to navigate directly to the section</p>
+        </div>
+
+        <div class="topic-grid">
+            <div class="topic-card" onclick="window.location.href='slide3.html'">
+                <div class="topic-icon">
+                    <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                </div>
+                <div class="topic-title">Presales to VD Process Flow</div>
+                <div class="topic-description">Complete workflow from lead creation to post-VC feedback</div>
+                <div class="slide-link">Go to Slide 3 →</div>
+            </div>
+
+            <div class="topic-card" onclick="window.location.href='slide4.html'">
+                <div class="topic-icon">
+                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                </div>
+                <div class="topic-title">Priming Framework & Ownership</div>
+                <div class="topic-description">Data confirmation, script preview, and priming responsibilities</div>
+                <div class="slide-link">Go to Slide 4 →</div>
+            </div>
+
+            <div class="topic-card" onclick="window.location.href='slide5.html'">
+                <div class="topic-icon">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line><line x1="3" y1="9" x2="21" y2="9"></line></svg>
+                </div>
+                <div class="topic-title">Lead Scoring Matrix</div>
+                <div class="topic-description">Enhanced color-coded matrix for profile quality and intent assessment</div>
+                <div class="slide-link">Go to Slide 5 →</div>
+            </div>
+
+            <div class="topic-card" onclick="window.location.href='slide6.html'">
+                <div class="topic-icon">
+                    <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
+                </div>
+                <div class="topic-title">DST Scoring Matrix</div>
+                <div class="topic-description">Lead qualification criteria and scoring interpretation</div>
+                <div class="slide-link">Go to Slide 6 →</div>
+            </div>
+
+            <div class="topic-card" onclick="window.location.href='slide3.html'">
+                <div class="topic-icon">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+                <div class="topic-title">Lead Qualification & VC Assignment</div>
+                <div class="topic-description">Profile posting, VC criteria, and assignment process</div>
+                <div class="slide-link">Go to Slide 3 →</div>
+            </div>
+
+            <div class="topic-card" onclick="window.location.href='slide3.html'">
+                <div class="topic-icon">
+                    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                </div>
+                <div class="topic-title">Post-VC Feedback & Nurturing</div>
+                <div class="topic-description">Follow-up protocols and nurturing bucket management</div>
+                <div class="slide-link">Go to Slide 3 →</div>
+            </div>
+
+            <div class="topic-card" onclick="window.location.href='slide7.html'">
+                <div class="topic-icon">
+                    <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </div>
+                <div class="topic-title">Booking, Netting & Tracking</div>
+                <div class="topic-description">GTM sheet, follow-ups, and conversion tracking</div>
+                <div class="slide-link">Go to Slide 7 →</div>
+            </div>
+
+            <div class="topic-card" onclick="window.location.href='slide8.html'">
+                <div class="topic-icon">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </div>
+                <div class="topic-title">Daily & Weekly Cadence</div>
+                <div class="topic-description">Morning huddles, EOD reports, and stakeholder meetings</div>
+                <div class="slide-link">Go to Slide 8 →</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="navigation.js"></script>
+</body>
+</html>

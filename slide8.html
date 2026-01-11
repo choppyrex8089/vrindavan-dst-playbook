@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 8 - Daily Cadence | Vrindavan SEZ Launch</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+            min-height: 100vh;
+            padding: 40px 20px 120px;
+        }
+        .slide-container { max-width: 1200px; margin: 0 auto; }
+        .slide-header { text-align: center; margin-bottom: 40px; }
+        .slide-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            color: #C5A059;
+            margin-bottom: 10px;
+        }
+        .cadence-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        .cadence-section h2 {
+            font-family: 'Playfair Display', serif;
+            color: #C5A059;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th {
+            background: linear-gradient(135deg, #C5A059 0%, #D4AF37 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #f0f0f0;
+            color: #555;
+        }
+        @media (max-width: 768px) {
+            .slide-header h1 { font-size: 2em; }
+            th, td { padding: 10px; font-size: 0.9em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="slide-header">
+            <h1>Daily Cadence</h1>
+            <p>Morning Huddle & EOD Reporting</p>
+        </div>
+
+        <div class="cadence-section">
+            <h2>Morning (10:30 AM) – VC Line-Up</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer Name</th>
+                        <th>VC Time</th>
+                        <th>DST Owner</th>
+                        <th>Lead Score</th>
+                        <th>One-line Objective</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td colspan="5" style="text-align: center; color: #999;">Daily entries maintained by team</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="cadence-section">
+            <h2>EOD Report (6:30 PM)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Leads Posted</td><td>Profiling Group entries</td></tr>
+                    <tr><td>VCs Done</td><td>Total consultations completed</td></tr>
+                    <tr><td>Leads in Nurturing</td><td>Ongoing follow-up cases</td></tr>
+                    <tr><td>Dropped Cases</td><td>DNP / Budget lost</td></tr>
+                    <tr><td>Revisit Calls Done</td><td>Follow-up completions</td></tr>
+                    <tr><td>Next Day Line-Up</td><td>Name + Action Plan</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="navigation.js"></script>
+</body>
+</html>

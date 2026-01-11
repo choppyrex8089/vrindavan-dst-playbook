@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 3 - Process Flow | Vrindavan SEZ Launch</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+            min-height: 100vh;
+            padding: 40px 20px 120px;
+        }
+
+        .slide-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .slide-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .slide-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            color: #C5A059;
+            margin-bottom: 10px;
+        }
+
+        .slide-header p {
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        .hcc-card {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: white;
+            border: 2px solid #C5A059;
+            border-radius: 12px;
+            padding: 15px 25px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hcc-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(197, 160, 89, 0.3);
+            background: linear-gradient(135deg, #C5A059 0%, #D4AF37 100%);
+            color: white;
+        }
+
+        .hcc-card svg {
+            width: 20px;
+            height: 20px;
+            stroke: #C5A059;
+            transition: stroke 0.3s ease;
+        }
+
+        .hcc-card:hover svg {
+            stroke: white;
+        }
+
+        .hcc-card span {
+            font-weight: 600;
+            font-size: 0.95em;
+            color: #C5A059;
+            transition: color 0.3s ease;
+        }
+
+        .hcc-card:hover span {
+            color: white;
+        }
+
+        .process-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 60px;
+        }
+
+        .stage-card {
+            background: white;
+            border: 2px solid #f0f0f0;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .stage-header {
+            padding: 25px 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(90deg, rgba(197, 160, 89, 0.05) 0%, transparent 100%);
+            transition: all 0.3s ease;
+        }
+
+        .stage-card:hover .stage-header {
+            background: linear-gradient(90deg, rgba(197, 160, 89, 0.1) 0%, transparent 100%);
+        }
+
+        .stage-title-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .stage-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #C5A059 0%, #D4AF37 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            font-weight: 700;
+        }
+
+        .stage-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5em;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .expand-icon {
+            width: 30px;
+            height: 30px;
+            border: 2px solid #C5A059;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .expand-icon svg {
+            width: 16px;
+            height: 16px;
+            stroke: #C5A059;
+            transition: transform 0.3s ease;
+        }
+
+        .stage-card.active .expand-icon svg {
+            transform: rotate(180deg);
+        }
+
+        .stage-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .stage-card.active .stage-content {
+            max-height: 1000px;
+        }
+
+        .stage-description {
+            padding: 25px 30px;
+            border-top: 2px solid #f5f5f5;
+            line-height: 1.8;
+            color: #555;
+            font-size: 1.05em;
+        }
+
+        .stage-description ul {
+            margin: 15px 0 0 20px;
+        }
+
+        .stage-description li {
+            margin: 8px 0;
+        }
+
+        @media (max-width: 768px) {
+            .slide-header h1 {
+                font-size: 2em;
+                margin-bottom: 50px;
+            }
+
+            .hcc-card {
+                position: static;
+                margin: 20px auto;
+                display: inline-flex;
+            }
+
+            .process-flow {
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="slide-header">
+            <h1>Presales → VD → Conversion</h1>
+            <p>Click on each stage to expand details</p>
+
+            <a href="https://hoabl-my.sharepoint.com/:x:/g/personal/ho881_hoabl_in/IQCSDGxLTW_CRK2d6IoObPMjAbcDwWnKJwMzwvRyGSBo2Rw?e=XgDpFF" target="_blank" class="hcc-card">
+                <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+                <span>Vrindavan SEZ HCC</span>
+            </a>
+        </div>
+
+        <div class="process-flow">
+            <div class="stage-card">
+                <div class="stage-header" onclick="toggleStage(this)">
+                    <div class="stage-title-section">
+                        <div class="stage-number">1</div>
+                        <div class="stage-title">PRESALES – Lead Creation</div>
+                    </div>
+                    <div class="expand-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                </div>
+                <div class="stage-content">
+                    <div class="stage-description">
+                        <strong>Process:</strong><br>
+                        Presales creates a lead and posts it on the Profiling Group once the customer shows initial interest.<br><br>
+                        <strong>Required Information:</strong>
+                        <ul>
+                            <li>Detailed customer profile with mandatory predefined fields</li>
+                            <li>Comprehensive remarks about customer requirements</li>
+                            <li>Initial interest indicators and budget signals</li>
+                            <li>Source of lead and engagement history</li>
+                        </ul>
+                        <strong>Outcome:</strong> Profile shared for DST priming
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-card">
+                <div class="stage-header" onclick="toggleStage(this)">
+                    <div class="stage-title-section">
+                        <div class="stage-number">2</div>
+                        <div class="stage-title">DST – Priming</div>
+                    </div>
+                    <div class="expand-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                </div>
+                <div class="stage-content">
+                    <div class="stage-description">
+                        <strong>Process:</strong><br>
+                        Once the profile is posted, DST initiates the Priming Call.<br><br>
+                        <strong>Decision Points:</strong>
+                        <ul>
+                            <li><strong>If approved</strong> and customer agrees for VC → Entry made in New Lead Tracker</li>
+                            <li><strong>If DNP / DM not available / drop</strong> → Entry made in Nurturing Bucket</li>
+                            <li>DST becomes the owner for all nurturing cases</li>
+                        </ul>
+                        <strong>Key Activities:</strong>
+                        <ul>
+                            <li>Budget confirmation and validation</li>
+                            <li>VC date & time scheduling</li>
+                            <li>Decision maker identification</li>
+                            <li>Lead scoring and qualification</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-card">
+                <div class="stage-header" onclick="toggleStage(this)">
+                    <div class="stage-title-section">
+                        <div class="stage-number">3</div>
+                        <div class="stage-title">VC Assignment & Execution</div>
+                    </div>
+                    <div class="expand-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                </div>
+                <div class="stage-content">
+                    <div class="stage-description">
+                        <strong>Process:</strong><br>
+                        Customer profile is posted on Presales VC 3.0 Main Group with DST score & remarks.<br><br>
+                        <strong>Assignment Criteria:</strong>
+                        <ul>
+                            <li>Lead score and qualification level</li>
+                            <li>Customer budget and requirements</li>
+                            <li>SM/TL availability and expertise</li>
+                            <li>Geographical considerations</li>
+                        </ul>
+                        <strong>During VC:</strong>
+                        <ul>
+                            <li>DST SM / TL attends the virtual consultation</li>
+                            <li>Fills detailed remarks in Master Workbook</li>
+                            <li>Documents next action date</li>
+                            <li>Applies appropriate short codes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-card">
+                <div class="stage-header" onclick="toggleStage(this)">
+                    <div class="stage-title-section">
+                        <div class="stage-number">4</div>
+                        <div class="stage-title">Post-VC Feedback</div>
+                    </div>
+                    <div class="expand-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                </div>
+                <div class="stage-content">
+                    <div class="stage-description">
+                        <strong>Process:</strong><br>
+                        DST shares a feedback message 1–2 hours post VC and conducts a courtesy feedback call by end of day.<br><br>
+                        <strong>Exclusions:</strong>
+                        <ul>
+                            <li><strong>Not applicable for HOT cases</strong> (immediate closure focus)</li>
+                            <li>Warm cases may be excluded if closing team advises no further contact</li>
+                        </ul>
+                        <strong>Feedback Activities:</strong>
+                        <ul>
+                            <li>Send feedback message within 1-2 hours post-VC</li>
+                            <li>Conduct courtesy feedback call by EOD</li>
+                            <li>Document customer response and concerns</li>
+                            <li>Update next action plan in tracker</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleStage(element) {
+            const card = element.closest('.stage-card');
+            const isActive = card.classList.contains('active');
+
+            // Close all other cards
+            document.querySelectorAll('.stage-card').forEach(c => c.classList.remove('active'));
+
+            // Toggle current card
+            if (!isActive) {
+                card.classList.add('active');
+            }
+        }
+    </script>
+    <script src="navigation.js"></script>
+</body>
+</html>

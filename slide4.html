@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 4 - Priming Framework | Vrindavan SEZ Launch</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+            min-height: 100vh;
+            padding: 40px 20px 120px;
+        }
+
+        .slide-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .slide-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .slide-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            color: #C5A059;
+            margin-bottom: 10px;
+        }
+
+        .priming-script-card {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: white;
+            border: 2px solid #C5A059;
+            border-radius: 12px;
+            padding: 15px 25px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .priming-script-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(197, 160, 89, 0.3);
+            background: linear-gradient(135deg, #C5A059 0%, #D4AF37 100%);
+        }
+
+        .priming-script-card svg {
+            width: 20px;
+            height: 20px;
+            fill: #C5A059;
+            transition: fill 0.3s ease;
+        }
+
+        .priming-script-card:hover svg {
+            fill: white;
+        }
+
+        .priming-script-card span {
+            font-weight: 600;
+            font-size: 0.95em;
+            color: #C5A059;
+            transition: color 0.3s ease;
+        }
+
+        .priming-script-card:hover span {
+            color: white;
+        }
+
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 25px;
+            margin-top: 60px;
+        }
+
+        .checklist-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .checklist-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6em;
+            color: #C5A059;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 15px 0;
+            font-size: 1.05em;
+            color: #555;
+        }
+
+        .checklist-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #C5A059 0%, #D4AF37 100%);
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+        }
+
+        .checklist-icon svg {
+            width: 14px;
+            height: 14px;
+            stroke: white;
+            stroke-width: 3;
+        }
+
+        .important-note {
+            background: linear-gradient(135deg, rgba(197, 160, 89, 0.1) 0%, rgba(212, 175, 55, 0.1) 100%);
+            border-left: 4px solid #C5A059;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 8px;
+        }
+
+        .important-note strong {
+            color: #C5A059;
+            font-size: 1.1em;
+        }
+
+        .important-note p {
+            margin-top: 10px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .script-preview-btn {
+            background: white;
+            border: 2px solid #C5A059;
+            color: #C5A059;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.05em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 400px;
+        }
+
+        .script-preview-btn:hover {
+            background: linear-gradient(135deg, #C5A059 0%, #D4AF37 100%);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(197, 160, 89, 0.3);
+        }
+
+        .script-preview-btn svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .script-preview-btn.active svg {
+            transform: rotate(180deg);
+        }
+
+        .script-preview-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: white;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .script-preview-content.active {
+            max-height: 2000px;
+        }
+
+        .script-section {
+            padding: 25px 30px;
+            border-bottom: 2px solid #f5f5f5;
+        }
+
+        .script-section:last-child {
+            border-bottom: none;
+        }
+
+        .script-section h3 {
+            font-family: 'Playfair Display', serif;
+            color: #C5A059;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .script-section p {
+            line-height: 1.8;
+            color: #555;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .slide-header h1 {
+                font-size: 2em;
+                margin-bottom: 60px;
+            }
+
+            .priming-script-card {
+                position: static;
+                margin: 20px auto;
+            }
+
+            .checklist-grid {
+                grid-template-columns: 1fr;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="slide-header">
+            <h1>Priming Script & Data Confirmation</h1>
+
+            <a href="https://www.genspark.ai/api/files/s/WUVpIfh7" target="_blank" class="priming-script-card">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                <span>Priming Script</span>
+            </a>
+        </div>
+
+        <div class="checklist-grid">
+            <div class="checklist-card">
+                <h2>Caller Captures (Before Priming)</h2>
+                <div class="checklist-item">
+                    <div class="checklist-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <span>Client Full Name</span>
+                </div>
+                <div class="checklist-item">
+                    <div class="checklist-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <span>Contact Number</span>
+                </div>
+                <div class="checklist-item">
+                    <div class="checklist-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <span>Email ID</span>
+                </div>
+                <div class="checklist-item">
+                    <div class="checklist-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <span>Residential Location</span>
+                </div>
+                <div class="checklist-item">
+                    <div class="checklist-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <span>Pincode</span>
+                </div>
+                <div class="checklist-item">
+                    <div class="checklist-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <span>Occupation</span>
+                </div>
+                <div class="checklist-item">
+                    <div class="checklist-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <span>Designation</span>
+                </div>
+                <div class="checklist-item">
+                    <div class="checklist-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <span>Company</span>
+                </div>
+                <div class="checklist-item">
+                    <div class="checklist-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <span>Plot Size</span>
+                </div>
+                <div class="checklist-item">
+                    <div class="checklist-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <span>Tentative Budget</span>
+                </div>
+                <div class="checklist-item">
+                    <div class="checklist-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <span>VC Date & Time</span>
+                </div>
+            </div>
+
+            <div class="checklist-card">
+                <h2>DST Confirms / Validates</h2>
+                <div class="checklist-item">
+                    <div class="checklist-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <span>Budget</span>
+                </div>
+                <div class="checklist-item">
+                    <div class="checklist-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <span>VC Date & Time</span>
+                </div>
+                <div class="checklist-item">
+                    <div class="checklist-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <span>Joining with Family</span>
+                </div>
+                <div class="checklist-item">
+                    <div class="checklist-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <span>Previous Investments</span>
+                </div>
+                <div class="checklist-item">
+                    <div class="checklist-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <span>Decision Influencers</span>
+                </div>
+                <div class="checklist-item">
+                    <div class="checklist-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <span>Comfort with Virtual Presentation</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="important-note">
+            <strong>⚠️ Important Note:</strong>
+            <p>DST re-confirms only fields marked NA during Priming. Do not repeat questions for information already captured by the caller.</p>
+        </div>
+
+        <button class="script-preview-btn" onclick="toggleScriptPreview(this)">
+            <span>Preview Priming Script</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </button>
+
+        <div class="script-preview-content" id="scriptPreview">
+            <div class="script-section">
+                <h3>1. Introduction</h3>
+                <p>"Good [morning/afternoon/evening], am I speaking with Mr./Ms. [Name]?"</p>
+                <p>"This is [Your Name] from HOABL. I'm calling regarding your interest in the Vrindavan SEZ project. Is this a good time to talk?"</p>
+            </div>
+
+            <div class="script-section">
+                <h3>2. Budget Discussion</h3>
+                <p>"I understand you're looking at a [plot size] with a tentative budget of [amount]. Could you confirm if this is still accurate?"</p>
+                <p>"Are you looking at funding this through your own resources, or would you like to explore financing options?"</p>
+            </div>
+
+            <div class="script-section">
+                <h3>3. VC Scheduling</h3>
+                <p>"We have you scheduled for a virtual consultation on [date] at [time]. Will you be able to join with your family members or decision makers?"</p>
+                <p>"The VC will take approximately 45 minutes. Are you comfortable with virtual presentations, or would you prefer any specific accommodations?"</p>
+            </div>
+
+            <div class="script-section">
+                <h3>4. Decision Makers & Investment History</h3>
+                <p>"Who else will be involved in this investment decision? It helps if all key decision makers can join the VC."</p>
+                <p>"Have you invested in real estate before? What factors are most important to you in this investment?"</p>
+            </div>
+
+            <div class="script-section">
+                <h3>5. Closing & Confirmation</h3>
+                <p>"Perfect! To summarize, we have you scheduled for [date] at [time] for a virtual consultation. You'll receive a calendar invite and joining link shortly."</p>
+                <p>"Do you have any questions before the VC? We're here to help!"</p>
+                <p>"Thank you for your time, Mr./Ms. [Name]. Looking forward to the consultation!"</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleScriptPreview(btn) {
+            const preview = document.getElementById('scriptPreview');
+            btn.classList.toggle('active');
+            preview.classList.toggle('active');
+        }
+    </script>
+    <script src="navigation.js"></script>
+</body>
+</html>

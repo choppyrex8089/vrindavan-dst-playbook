@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vrindavan SEZ Launch - DST Strategy & Operations Playbook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(197, 160, 89, 0.15);
+            overflow: hidden;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #C5A059 0%, #D4AF37 100%);
+            padding: 60px 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 6s infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(10%, 10%); }
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3em;
+            font-weight: 400;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .intro h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            color: #C5A059;
+            margin-bottom: 15px;
+        }
+
+        .intro p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .slide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .slide-card {
+            background: white;
+            border: 2px solid #f0f0f0;
+            border-radius: 15px;
+            padding: 30px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #C5A059 0%, #D4AF37 100%);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .slide-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(197, 160, 89, 0.25);
+            border-color: #C5A059;
+        }
+
+        .slide-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .slide-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #C5A059 0%, #D4AF37 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .slide-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .slide-description {
+            font-size: 0.95em;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .footer {
+            background: #f8f8f8;
+            padding: 30px 40px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .footer a {
+            color: #C5A059;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .header h2 {
+                font-size: 1em;
+            }
+
+            .intro h3 {
+                font-size: 1.5em;
+            }
+
+            .slide-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Vrindavan SEZ Launch</h1>
+            <h2>Direct Sales Team – Strategy & Operations Playbook</h2>
+        </div>
+
+        <div class="content">
+            <div class="intro">
+                <h3>Welcome to Your Interactive Playbook</h3>
+                <p>End-to-End Execution | Priming | VC | Conversion | Netting<br>
+                Navigate through each section to access comprehensive strategies, tools, and frameworks for operational excellence.</p>
+            </div>
+
+            <div class="slide-grid">
+                <a href="slide1.html" class="slide-card">
+                    <div class="slide-number">1</div>
+                    <div class="slide-title">Cover & Introduction</div>
+                    <div class="slide-description">Vrindavan SEZ Launch presentation overview with strategy alignment</div>
+                </a>
+
+                <a href="slide2.html" class="slide-card">
+                    <div class="slide-number">2</div>
+                    <div class="slide-title">Interactive Agenda</div>
+                    <div class="slide-description">Navigate through key topics and operational frameworks</div>
+                </a>
+
+                <a href="slide3.html" class="slide-card">
+                    <div class="slide-number">3</div>
+                    <div class="slide-title">Process Flow</div>
+                    <div class="slide-description">Presales → VD → Conversion workflow with expandable stages</div>
+                </a>
+
+                <a href="slide4.html" class="slide-card">
+                    <div class="slide-number">4</div>
+                    <div class="slide-title">Priming Framework</div>
+                    <div class="slide-description">Data confirmation checklist with click-to-expand script preview</div>
+                </a>
+
+                <a href="slide5.html" class="slide-card">
+                    <div class="slide-number">5</div>
+                    <div class="slide-title">Lead Scoring Matrix</div>
+                    <div class="slide-description">Enhanced color-coded scoring system for lead qualification</div>
+                </a>
+
+                <a href="slide6.html" class="slide-card">
+                    <div class="slide-number">6</div>
+                    <div class="slide-title">DST Scoring Criteria</div>
+                    <div class="slide-description">Intent categories and profile quality parameters</div>
+                </a>
+
+                <a href="slide7.html" class="slide-card">
+                    <div class="slide-number">7</div>
+                    <div class="slide-title">Bookings & Tracking</div>
+                    <div class="slide-description">GTM sheet management and follow-up protocols</div>
+                </a>
+
+                <a href="slide8.html" class="slide-card">
+                    <div class="slide-number">8</div>
+                    <div class="slide-title">Daily Cadence</div>
+                    <div class="slide-description">Morning huddle and EOD reporting structure</div>
+                </a>
+
+                <a href="slide9.html" class="slide-card">
+                    <div class="slide-number">9</div>
+                    <div class="slide-title">Weekly Stakeholder Cadence</div>
+                    <div class="slide-description">Meeting schedules with interactive stakeholder details</div>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Vrindavan SEZ Launch - DST Strategy & Operations Playbook | HOABL</p>
+            <p style="margin-top: 10px;">Powered by <a href="https://www.genspark.ai" target="_blank">GenSpark AI</a></p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 6 - DST Scoring Criteria | Vrindavan SEZ Launch</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+            min-height: 100vh;
+            padding: 40px 20px 120px;
+        }
+        .slide-container { max-width: 1200px; margin: 0 auto; }
+        .slide-header { text-align: center; margin-bottom: 40px; }
+        .slide-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            color: #C5A059;
+            margin-bottom: 10px;
+        }
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .criteria-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-left: 4px solid #C5A059;
+        }
+        .criteria-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: #C5A059;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        .criteria-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .criteria-card li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            color: #555;
+            line-height: 1.6;
+        }
+        .criteria-card li:last-child { border-bottom: none; }
+        .score-interpretation {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        .score-interpretation h3 {
+            font-family: 'Playfair Display', serif;
+            color: #C5A059;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        .score-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            background: #f8f8f8;
+        }
+        .score-value {
+            font-weight: 700;
+            color: #C5A059;
+            font-size: 1.2em;
+        }
+        @media (max-width: 768px) {
+            .slide-header h1 { font-size: 2em; }
+            .criteria-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="slide-header">
+            <h1>DST Scoring Criteria</h1>
+            <p>Intent Categories & Profile Quality Parameters</p>
+        </div>
+
+        <div class="criteria-grid">
+            <div class="criteria-card">
+                <h3>Intent Categories</h3>
+                <ul>
+                    <li><strong>General Enquiry (1)</strong> - Window shopping, no intent</li>
+                    <li><strong>Land as Investment (2)</strong> - Exploring, unsure</li>
+                    <li><strong>No Decision Timeline (3)</strong> - Interested, no urgency</li>
+                    <li><strong>Actively Considering (4)</strong> - Evaluating options</li>
+                    <li><strong>All Good (5)</strong> - Ready to invest now</li>
+                </ul>
+            </div>
+
+            <div class="criteria-card">
+                <h3>Profile Quality</h3>
+                <ul>
+                    <li><strong>Nothing Matching</strong> - Minimal information</li>
+                    <li><strong>Conversation+</strong> - Quality interaction</li>
+                    <li><strong>Online+</strong> - LinkedIn, website validated</li>
+                    <li><strong>Opportunity/Project+</strong> - Brand awareness</li>
+                    <li><strong>All Good</strong> - Complete profile verified</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="score-interpretation">
+            <h3>Score Interpretation & Actions</h3>
+            <div class="score-row">
+                <span><strong>0</strong> – Budget lost → Dropped</span>
+                <span class="score-value">Owner: Presales</span>
+            </div>
+            <div class="score-row">
+                <span><strong>1-8</strong> – Nurturing required</span>
+                <span class="score-value">Owner: DST</span>
+            </div>
+            <div class="score-row">
+                <span><strong>8-12</strong> – Cold Lead (nurture max 3 days)</span>
+                <span class="score-value">Owner: DST</span>
+            </div>
+            <div class="score-row">
+                <span><strong>15-20</strong> – Warm Lead</span>
+                <span class="score-value">Assign SM</span>
+            </div>
+            <div class="score-row">
+                <span><strong>25</strong> – HOT Lead</span>
+                <span class="score-value">Same-day closure focus</span>
+            </div>
+        </div>
+    </div>
+    <script src="navigation.js"></script>
+</body>
+</html>
